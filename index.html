@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI热点监测终端 v2.6</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="crt-container">
+        <div class="crt-screen">
+            <div class="crt-glass"></div>
+            <div class="crt-reflection"></div>
+            <div class="crt-scanlines"></div>
+            <div class="crt-noise"></div>
+            <div class="crt-flicker"></div>
+            
+            <div id="content" class="content-area">
+                <div id="boot-screen" class="boot-screen">
+                    <p class="boot-line">&gt; 正在初始化系统内核_2026.05.15...</p>
+                    <p class="boot-line" id="boot-memory">&gt; 内存检测: 0x000FF12 - 正常</p>
+                    <p class="boot-line" id="boot-network">&gt; 正在尝试建立数据链路: HTTPS://AIHOT.VIRXACT.COM/</p>
+                    <p class="boot-line" id="boot-success">&gt; 同步成功: 已解码 104 条行业情报</p>
+                </div>
+                
+                <div id="main-content" class="main-content hidden">
+                    <header class="header">
+                        <div class="header-left">
+                            <h1 class="title">AI热点监测终端</h1>
+                        </div>
+                        <div class="header-right">
+                            <div class="time-display" id="time-display">2026/05/15 08:31:48</div>
+                        </div>
+                    </header>
+
+                    <div id="category-filter" class="category-filter">
+                        <button class="category-btn active" data-category="all" onclick="filterByCategory('all')">[ 01_ALL ]</button>
+                        <button class="category-btn" data-category="ai-models" onclick="filterByCategory('ai-models')">[ 02_MODELS ]</button>
+                        <button class="category-btn" data-category="ai-products" onclick="filterByCategory('ai-products')">[ 03_PRODUCTS ]</button>
+                        <button class="category-btn" data-category="industry" onclick="filterByCategory('industry')">[ 04_INDUSTRY ]</button>
+                        <button class="category-btn" data-category="paper" onclick="filterByCategory('paper')">[ 05_PAPERS ]</button>
+                        <button class="category-btn" data-category="tip" onclick="filterByCategory('tip')">[ 06_TIPS ]</button>
+                    </div>
+
+                    <div class="main-content-wrapper">
+                        <div id="news-container" class="news-container">
+                        </div>
+                    </div>
+
+                    <div id="pagination" class="pagination">
+                        <button class="page-btn" id="prev-page" onclick="prevPage()" disabled>
+                            <span class="page-icon">▲</span>
+                            <span class="page-text">上一页</span>
+                        </button>
+                        <div class="page-info">
+                            <span class="page-current" id="page-current">1</span>
+                            <span class="page-separator">/</span>
+                            <span class="page-total" id="page-total">1</span>
+                            <span class="page-label">页</span>
+                        </div>
+                        <button class="page-btn" id="next-page" onclick="nextPage()">
+                            <span class="page-text">下一页</span>
+                            <span class="page-icon">▼</span>
+                        </button>
+                    </div>
+
+                    <footer class="footer">
+                        <div class="footer-left">
+                        </div>
+                        <div class="footer-center">
+                            <div class="shortcut-hint">[ESC] Terminal</div>
+                            <div class="shortcut-divider">|</div>
+                            <div class="shortcut-hint">[TAB] Switch</div>
+                            <div class="shortcut-divider">|</div>
+                            <div class="shortcut-hint">[R] Refresh</div>
+                            <div class="shortcut-divider">|</div>
+                            <div class="shortcut-hint">[↑↓] Page</div>
+                        </div>
+                        <div class="footer-right">
+                            <div class="loading-indicator">
+                                <div class="loading-text" id="loading-text">数据监控中</div>
+                            </div>
+                        </div>
+                    </footer>
+
+                    <div class="search-section">
+                        <div id="search-results" class="search-results hidden"></div>
+                        <div class="bash-terminal" id="bash-terminal">
+                            <div class="bash-prompt">
+                                <span class="bash-user">admin@ai-hot</span>
+                                <span class="bash-separator">:</span>
+                                <span class="bash-path">~</span>
+                                <span class="bash-symbol">$</span>
+                                <span id="typed-text" class="typed-text"></span>
+                                <span class="bash-cursor" id="bash-cursor"></span>
+                                <input type="text" id="hidden-input" class="hidden-input" autocomplete="off" oninput="handleTyping(event)" onkeydown="handleKeydown(event)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title" id="modal-title">详细日志</span>
+                <button class="modal-close" id="modal-close">×</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=20260515001"></script>
+</body>
+</html>

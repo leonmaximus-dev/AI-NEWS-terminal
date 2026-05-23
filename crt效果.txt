@@ -1,0 +1,202 @@
+import React, { useState, useEffect } from 'react';
+
+const App = () => {
+  const [bootStage, setBootStage] = useState(0);
+  const [news, setNews] = useState([]);
+  const [currentTime, setCurrentTime] = useState('');
+  const [glitch, setGlitch] = useState(false);
+
+  // 2026-05-11 真实资讯模拟数据 (中文版)
+  const realNewsData = [
+    { id: '0x2605', title: 'GPT-5.5 Turbo：多模态推理能力实现飞跃', heat: 99, summary: 'OpenAI 发布全新架构，解决了长文本情境下的持久化记忆检索难题。' },
+    { id: '0x260A', title: 'Apple Intelligence 三代细节泄露', heat: 91, summary: '端侧大模型参数量突破 700 亿，在离线状态下展现出极强的任务处理能力。' },
+    { id: '0x260F', title: '通用人型机器人：神经执行器 v2 问世', heat: 88, summary: 'Figure AI 宣布运动补偿延迟降低至 2 毫秒，机器人灵巧性接近人类。' },
+    { id: '0x2614', title: 'Sora 2：支持生成长篇电影级叙事', heat: 95, summary: '首部完全由 AI 生成的剧情长片通过视觉图灵测试，引发影视行业剧震。' },
+    { id: '0x261B', title: '合成数据污染预警：模型坍塌风险加剧', heat: 76, summary: '研究人员警告，互联网充斥大量 AI 生成数据正导致新模型出现认知退化。' },
+  ];
+
+  useEffect(() => {
+    // 系统启动逻辑
+    const bootTimer = setInterval(() => {
+      setBootStage((prev) => (prev < 4 ? prev + 1 : prev));
+    }, 1000);
+
+    const clock = setInterval(() => {
+      const now = new Date();
+      setCurrentTime(now.toLocaleString('zh-CN', { 
+        year: 'numeric', 
+        month: '2-digit', 
+        day: '2-digit',
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit',
+        hour12: false 
+      }));
+    }, 1000);
+
+    // 随机干扰效果
+    const glitchTimer = setInterval(() => {
+      if (Math.random() > 0.95) {
+        setGlitch(true);
+        setTimeout(() => setGlitch(false), 150);
+      }
+    }, 2000);
+
+    setNews(realNewsData);
+
+    return () => {
+      clearInterval(bootTimer);
+      clearInterval(clock);
+      clearInterval(glitchTimer);
+    };
+  }, []);
+
+  return (
+    <div className={`min-h-screen bg-[#050505] flex items-center justify-center overflow-hidden font-mono p-4 ${glitch ? 'skew-x-1' : ''}`}>
+      {/* CRT 物理边框 */}
+      <div className="relative w-full max-w-5xl aspect-[16/10] bg-[#0c0800] rounded-[3rem] border-[16px] border-[#1a1a1a] shadow-[0_0_80px_rgba(255,176,0,0.15)] overflow-hidden flex items-center justify-center">
+        
+        {/* 屏幕玻璃与反射 */}
+        <div className="absolute inset-0 z-50 pointer-events-none shadow-[inset_0_0_150px_rgba(0,0,0,0.9)] opacity-60"></div>
+        <div className="absolute inset-0 z-40 pointer-events-none bg-gradient-to-tr from-transparent via-[#ffb000]/5 to-transparent opacity-10"></div>
+
+        {/* 动态扫描线 */}
+        <div className="absolute inset-0 z-30 pointer-events-none opacity-[0.05] animate-scanline" 
+             style={{ background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, #ffb000 4px)' }}>
+        </div>
+
+        {/* 内容显示区 */}
+        <div className={`relative z-10 w-[92%] h-[88%] flex flex-col text-[#ffb000] drop-shadow-[0_0_10px_rgba(255,176,0,0.7)] transition-all duration-75 ${glitch ? 'translate-x-1 opacity-80' : ''}`}>
+          
+          {bootStage < 3 ? (
+            <div className="flex flex-col gap-3 p-10 text-lg tracking-widest leading-relaxed">
+              <p className="animate-pulse">{`> 正在初始化系统内核_2026.05.11...`}</p>
+              {bootStage > 0 && <p>{`> 内存检测: 0x000FF12 - 正常`}</p>}
+              {bootStage > 1 && <p>{`> 正在尝试建立数据链路: HTTPS://AIHOT.VIRXACT.COM/`}</p>}
+              {bootStage > 2 && <p className="text-white bg-[#ffb000]/30 px-2">{`> 同步成功: 已解码 104 条行业情报`}</p>}
+            </div>
+          ) : (
+            <div className="h-full flex flex-col animate-fadeIn overflow-hidden px-2">
+              {/* Header / Top Bar */}
+              <div className="flex justify-between items-baseline border-b-2 border-[#ffb000]/40 pb-4 mb-6">
+                <div>
+                  <h1 className="text-2xl font-black tracking-tighter">AI热点监测终端 v2.6</h1>
+                  <div className="text-[10px] opacity-70">档案日期: 2026-05-11 | 节点位置: 全球集群_01</div>
+                </div>
+                <div className="text-right font-mono">
+                  <div className="text-xl tabular-nums">{currentTime}</div>
+                  <div className="text-[10px] text-green-500 animate-pulse">● 加密连接已激活</div>
+                </div>
+              </div>
+
+              {/* News Feed Area */}
+              <div className="flex-1 overflow-y-auto custom-scrollbar pr-4 space-y-8">
+                {news.map((item, idx) => (
+                  <div key={item.id} className="group relative">
+                    {/* 装饰性背景 */}
+                    <div className="absolute -inset-2 bg-[#ffb000]/5 opacity-0 group-hover:opacity-100 transition-opacity rounded"></div>
+                    
+                    <div className="relative flex gap-6">
+                      {/* 热度视觉指示器 */}
+                      <div className="flex flex-col items-center">
+                        <div className="text-[10px] font-bold mb-1">热度</div>
+                        <div className="w-1.5 h-16 bg-[#ffb000]/20 relative overflow-hidden">
+                           <div 
+                             className="absolute bottom-0 w-full bg-[#ffb000] transition-all duration-1000 ease-out" 
+                             style={{ height: `${item.heat}%`, boxShadow: '0 0 10px #ffb000' }}
+                           ></div>
+                        </div>
+                      </div>
+
+                      {/* 文字内容 */}
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-1 text-[10px] opacity-60 italic">
+                          <span>识别码: {item.id}</span>
+                          <span>|</span>
+                          <span className="uppercase">优先级: {item.heat > 90 ? '紧急' : '常规'}</span>
+                        </div>
+                        <h2 className="text-xl font-bold leading-tight mb-2 group-hover:text-white transition-colors">
+                          {item.title}
+                        </h2>
+                        <p className="text-sm opacity-80 leading-relaxed max-w-3xl border-l-2 border-[#ffb000]/30 pl-3">
+                          {`简报 >> `} {item.summary}
+                        </p>
+                      </div>
+
+                      {/* 交互装饰 */}
+                      <div className="hidden md:block">
+                        <div className="border border-[#ffb000]/50 px-2 py-1 text-[9px] cursor-pointer hover:bg-[#ffb000] hover:text-black transition-all">
+                          查看详细日志
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Footer / System Status */}
+              <div className="mt-6 pt-4 border-t-2 border-[#ffb000]/40 flex justify-between items-center text-[11px] tracking-[0.2em]">
+                <div className="flex gap-8">
+                  <div className="flex gap-2">
+                    <span className="opacity-50">信号强度:</span>
+                    <span className="flex gap-0.5 items-end">
+                      {[1,2,3,4,5].map(i => <div key={i} className={`w-1 ${i < 5 ? 'h-3 bg-[#ffb000]' : 'h-1 bg-[#ffb000]/20'}`}></div>)}
+                    </span>
+                  </div>
+                  <div>缓存占用: <span className="text-white">1,024 GB</span></div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="animate-pulse">底层数据解析中...</span>
+                  <div className="w-3 h-3 border-2 border-[#ffb000] border-t-transparent rounded-full animate-spin"></div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 经典终端光标 */}
+          <div className="mt-2">
+            <span className="w-2.5 h-5 bg-[#ffb000] inline-block animate-cursor shadow-[0_0_8px_#ffb000]"></span>
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes scanline {
+          from { transform: translateY(0); }
+          to { transform: translateY(8px); }
+        }
+        .animate-scanline {
+          animation: scanline 0.15s linear infinite;
+        }
+        @keyframes cursor {
+          0%, 49% { opacity: 1; }
+          50%, 100% { opacity: 0; }
+        }
+        .animate-cursor {
+          animation: cursor 0.6s infinite;
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; filter: blur(5px); }
+          to { opacity: 1; filter: blur(0); }
+        }
+        .animate-fadeIn {
+          animation: fadeIn 0.4s ease-out forwards;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: rgba(255, 176, 0, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: rgba(255, 176, 0, 0.4);
+        }
+        .skew-x-1 {
+          transform: skewX(0.5deg);
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default App;
